@@ -1,0 +1,10 @@
+node_modules/
+web/dist/
+data/*.db
+data/*.db-*
+.env
+.DS_Store
+npm-debug.log*
+test-results/
+playwright-report/
+*.tsbuildinfo

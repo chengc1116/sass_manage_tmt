@@ -1,0 +1,25 @@
+[Unit]
+Description=Personal Compass API
+After=network.target
+
+[Service]
+Type=simple
+User=personal-compass
+Group=personal-compass
+WorkingDirectory=/opt/personal-compass/current
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=8001
+Environment=SERVE_WEB=1
+Environment=COOKIE_SECURE=1
+Environment=DATABASE_PATH=/var/lib/personal-compass/personal-compass.db
+ExecStart=/usr/bin/node api/server.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/personal-compass
+
+[Install]
+WantedBy=multi-user.target
